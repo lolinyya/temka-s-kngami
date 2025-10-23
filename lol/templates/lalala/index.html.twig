@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Статистика книжного магазина</title>
+      <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #2f2626;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #ffffff;
+            border-bottom: 2px solid #c716e6;
+            padding-bottom: 10px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #430909;
+        }
+        
+    </style>    
+</head>
+<body>
+    <h1>Статистика книжного магазина</h1>
+<h2>Покупатели и количество заказов</h2>
+
+<table border="1">
+<tr>
+<th>Имя</th>
+<th>Почта</th>
+<th>Количесво заказов</th>
+</tr>
+
+{% for people in userWithOrderCount %}
+<tr>
+<td>{{people.name}}</td>
+<td>{{people.email}}</td>
+<td>{{people.orderCount}}</td>
+</tr>
+{% endfor %}
+
+<h2>Заказы с суммами</h2>
+<table border="1">
+<tr>
+<th>Id Заказа</th>
+<th>Покупатель</th>
+<th>Сумма</th>
+</tr>
+
+{% for order in orderWithTotals %}
+<tr>
+<td>{{order.id}}</td>
+<td>{{order.peopleName}}</td>
+<td>{{order.total}} р</td>
+</tr>
+{% endfor %}
+
+<h3>3 толстосума(самые жирные покупатели)</h3>
+<table border="1">
+<tr>
+<th>Имя</th>
+<th>Почта</th>
+<th>Всего потрачено</th>
+</tr>
+{% for customers in topCustomers %}
+<tr>
+<td>{{customers.name}}</td>
+<td>{{customers.email}}</td>
+<td>{{customers.totalSpent}} р</td>
+</tr>
+{% endfor %}
+
+
+<h4>Средний чек</h4>
+<table border="1">
+<p>Средняя сумма заказа: {{ averageSum }} ₽</p>
+
+<h2>Самая дорогая книга</h2>
+    <p>"{{ morePiceBook.name }}" - {{ morePiceBook.pice }} ₽</p>
+
+</body>
